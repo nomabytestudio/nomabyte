@@ -297,7 +297,7 @@
 
   <!-- React Код -->
   <script type="text/babel">
-    const { useState, useEffect } = React;
+    const { useState } = React;
 
     const translations = {
       EN: {
@@ -453,19 +453,6 @@
       const [betaForm, setBetaForm] = useState({ name: '', email: '', device: '', experience: '', agreed: false });
 
       const t = translations[lang];
-
-      useEffect(() => {
-        const v = document.getElementById('nbVideo');
-        const b = document.getElementById('nbSound');
-        if (!v || !b) return;
-        const onClick = () => {
-          v.muted = !v.muted;
-          b.textContent = v.muted ? '🔇 Sound' : '🔊 Sound';
-          if (v.paused) v.play();
-        };
-        b.addEventListener('click', onClick);
-        return () => b.removeEventListener('click', onClick);
-      }, []);
 
       const handleToggleWeather = () => {
         const newState = !weatherOn;
@@ -762,40 +749,17 @@
                 <p className="text-slate-400 text-sm max-w-2xl mx-auto">{t.securityDesc}</p>
               </div>
 
-              {/* Вставленный блок защиты (nb_security_intro.mp4) */}
-              <div style={{ position: 'relative', maxWidth: '960px', margin: '0 auto' }}>
-                <video
-                  id="nbVideo"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  poster="nb_security_poster.jpg"
-                  style={{ width: '100%', display: 'block', borderRadius: '16px', background: '#07070d' }}
-                >
-                  <source src="nb_security_intro.mp4" type="video/mp4" />
-                </video>
-                <button
-                  id="nbSound"
-                  type="button"
-                  aria-label="Sound on/off"
-                  style={{
-                    position: 'absolute',
-                    right: '14px',
-                    bottom: '14px',
-                    border: 0,
-                    borderRadius: '20px',
-                    padding: '8px 14px',
-                    background: 'rgba(0,0,0,.6)',
-                    color: '#fff',
-                    font: '600 14px system-ui',
-                    cursor: 'pointer'
-                  }}
-                >
-                  🔇 Sound
-                </button>
-              </div>
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                poster="/nb_security_poster.jpg"
+                style={{ width: '100%', maxWidth: '960px', display: 'block', margin: '0 auto', borderRadius: '16px', background: '#07070d' }}
+              >
+                <source src="/nb_security_intro_muted.mp4" type="video/mp4" />
+              </video>
             </section>
 
             {/* Контакты и Форма Техподдержки */}
